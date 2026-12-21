@@ -1,9 +1,9 @@
 /**
  * 他媒体での掲載 — MEDIAページはここを参照する。
  * 新しい掲載を追加するときは mediaItems の先頭に足す(先頭 = 最新)。
- * 載せるのは実際に名前が掲載されている公開ページだけ。
+ * 氏名掲載のある公開ページ、または本人確認済みのモデル掲載ページを載せる。
  */
-export type MediaKind = 'news' | 'profile' | 'article' | 'award' | 'video';
+export type MediaKind = 'news' | 'profile' | 'article' | 'award' | 'video' | 'model';
 
 export interface MediaItem {
   id: string;
@@ -22,6 +22,16 @@ export interface MediaItem {
 }
 
 export const mediaItems: MediaItem[] = [
+  {
+    id: 'gu-online-store',
+    outlet: 'GU（ジーユー）',
+    title: '公式オンラインストア 商品着用モデル',
+    when: '2026',
+    outletEn: 'GU',
+    titleEn: 'Product model for the official online store',
+    kind: 'model',
+    url: 'https://www.gu-global.com/jp/ja/products/E363176-000/00?colorDisplayCode=69',
+  },
   {
     id: 'keio-sfc-news',
     outlet: '慶應義塾',

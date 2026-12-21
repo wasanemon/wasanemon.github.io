@@ -149,6 +149,7 @@ export const ja = {
       profile: 'PROFILE',
       article: 'ARTICLE',
       video: 'VIDEO',
+      model: 'MODEL',
       award: 'AWARD',
     } as Record<string, string>,
   },

@@ -145,6 +145,7 @@ export const en: Dictionary = {
       profile: 'PROFILE',
       article: 'ARTICLE',
       video: 'VIDEO',
+      model: 'MODEL',
       award: 'AWARD',
     },
   },
