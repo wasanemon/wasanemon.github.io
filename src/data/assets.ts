@@ -24,6 +24,16 @@ export interface AssetSlot {
 export const OFFICIAL_ASSET_BASE = '/assets/official/';
 
 export const assets = {
+  guTee: {
+    file: 'gu363240.jpg',
+    alt: 'GU公式オンラインストアで白の長袖Tシャツを着用した宮﨑祐介',
+    placeholder: 'portrait',
+  },
+  guCargo: {
+    file: 'gu360420.jpg',
+    alt: 'GU公式オンラインストアでネイビーのカーゴパンツを着用した宮﨑祐介',
+    placeholder: 'portrait',
+  },
   /** TOPページのキービジュアル(未投入のあいだは Kamo の数値カードを表示) */
   keyVisual: {
     file: '',

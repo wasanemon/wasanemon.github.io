@@ -3,9 +3,11 @@
  * 新しい掲載を追加するときは mediaItems の先頭に足す(先頭 = 最新)。
  * 氏名掲載のある公開ページ、または本人確認済みのモデル掲載ページを載せる。
  */
+import type { AssetKey } from './assets';
+
 export type MediaKind = 'news' | 'profile' | 'article' | 'award' | 'video' | 'model';
 
-export interface MediaItem {
+interface MediaDetails {
   id: string;
   /** 掲載元 */
   outlet: string;
@@ -18,8 +20,19 @@ export interface MediaItem {
   titleEn?: string;
   whenEn?: string;
   kind: MediaKind;
+}
+
+interface Product {
+  asset: AssetKey;
+  name: string;
+  nameEn: string;
   url: string;
 }
+
+export type MediaItem = MediaDetails & (
+  | { url: string; products?: never }
+  | { products: Product[]; url?: never }
+);
 
 export const mediaItems: MediaItem[] = [
   {
@@ -30,7 +43,20 @@ export const mediaItems: MediaItem[] = [
     outletEn: 'GU',
     titleEn: 'Product model for the official online store',
     kind: 'model',
-    url: 'https://www.gu-global.com/jp/ja/products/E363176-000/00?colorDisplayCode=69',
+    products: [
+      {
+        asset: 'guTee',
+        name: 'ヘビーウェイトクルーネックT(長袖)',
+        nameEn: 'Heavyweight Long-Sleeve Crew Neck T-Shirt',
+        url: 'https://www.gu-global.com/jp/ja/products/E363240-000/00?colorDisplayCode=00&sizeDisplayCode=004',
+      },
+      {
+        asset: 'guCargo',
+        name: 'ワイドカーゴパンツ',
+        nameEn: 'Wide Cargo Pants',
+        url: 'https://www.gu-global.com/jp/ja/products/E360420-000/01?colorDisplayCode=69&sizeDisplayCode=004',
+      },
+    ],
   },
   {
     id: 'keio-sfc-news',

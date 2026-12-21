@@ -1,5 +1,6 @@
 ---
 /** MEDIA — 他媒体での掲載(データ: src/data/media.ts) */
+import ImageSlot from '../components/ImageSlot.astro';
 import Base from '../layouts/Base.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import { getDictionary, defaultLocale, pick } from '../i18n';
@@ -22,41 +23,59 @@ const kindBg: Record<string, string> = {
 
   <ul class="flex flex-col gap-3">
     {
-      mediaItems.map((item) => (
-        <li>
-          <a
-            href={item.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="sticker-card flex flex-col gap-1 px-4 py-3 transition-transform hover:bg-aqua motion-safe:hover:-translate-y-0.5 sm:flex-row sm:items-center sm:gap-4"
-          >
-            <span class="flex shrink-0 items-center gap-3 sm:w-64">
-              <span
-                class:list={[
-                  'display-type rounded-chip border border-ink px-2 py-0.5 text-xs',
-                  kindBg[item.kind] ?? 'bg-aqua',
-                ]}
-              >
-                {t.media.kinds[item.kind] ?? item.kind}
-              </span>
-              <span class="display-type text-sm">{pick(locale, item.outlet, item.outletEn)}</span>
-            </span>
-            <span class="min-w-0 flex-1 font-medium">{pick(locale, item.title, item.titleEn)}</span>
-            <span class="flex shrink-0 items-center gap-3">
-              {item.when && (
-                <span class="display-type text-sm text-ink-soft">{pick(locale, item.when, item.whenEn)}</span>
-              )}
-              {t.media.langNote && (
-                <span class="display-type rounded-chip border border-ink-soft px-1.5 text-xs text-ink-soft">
-                  {t.media.langNote}
+      mediaItems.map((item) => {
+        const Header = item.products ? 'div' : 'a';
+        return (
+          <li class:list={[item.products && 'sticker-card']}>
+            <Header
+              {...(item.url && { href: item.url, target: '_blank', rel: 'noopener noreferrer' })}
+              class:list={[
+                'flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:gap-4',
+                item.url && 'sticker-card transition-transform hover:bg-aqua motion-safe:hover:-translate-y-0.5',
+              ]}
+            >
+              <span class="flex shrink-0 items-center gap-3 sm:w-64">
+                <span
+                  class:list={[
+                    'display-type rounded-chip border border-ink px-2 py-0.5 text-xs',
+                    kindBg[item.kind] ?? 'bg-aqua',
+                  ]}
+                >
+                  {t.media.kinds[item.kind] ?? item.kind}
                 </span>
-              )}
-              <span class="display-type text-navy" aria-hidden="true">↗</span>
-            </span>
-            <span class="sr-only">({t.a11y.externalLink})</span>
-          </a>
-        </li>
-      ))
+                <span class="display-type text-sm">{pick(locale, item.outlet, item.outletEn)}</span>
+              </span>
+              <span class="min-w-0 flex-1 font-medium">{pick(locale, item.title, item.titleEn)}</span>
+              <span class="flex shrink-0 items-center gap-3">
+                {item.when && (
+                  <span class="display-type text-sm text-ink-soft">{pick(locale, item.when, item.whenEn)}</span>
+                )}
+                {t.media.langNote && (
+                  <span class="display-type rounded-chip border border-ink-soft px-1.5 text-xs text-ink-soft">
+                    {t.media.langNote}
+                  </span>
+                )}
+                {item.url && <span class="display-type text-navy" aria-hidden="true">↗</span>}
+              </span>
+              {item.url && <span class="sr-only">({t.a11y.externalLink})</span>}
+            </Header>
+            {item.products && (
+              <div class="mx-auto grid max-w-xl grid-cols-2 gap-3 px-4 pb-4 sm:gap-5">
+                {item.products.map((product) => (
+                  <a href={product.url} target="_blank" rel="noopener noreferrer"
+                    class="group min-w-0 text-sm font-medium hover:text-navy">
+                    <ImageSlot asset={product.asset} alt=""
+                      class="mb-2 block aspect-[412/652] w-full rounded-chip border-2 border-ink transition-transform motion-safe:group-hover:-translate-y-0.5" />
+                    {pick(locale, product.name, product.nameEn)}
+                    <span class="display-type text-navy" aria-hidden="true"> ↗</span>
+                    <span class="sr-only">({t.a11y.externalLink})</span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </li>
+        );
+      })
     }
   </ul>
 </Base>
