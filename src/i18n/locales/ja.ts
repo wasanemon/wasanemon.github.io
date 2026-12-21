@@ -104,6 +104,8 @@ export const ja = {
     newsMore: 'NEWSをもっと見る',
     ticker: [
       '2025年度 未踏ITスーパークリエータ認定',
+      'LogPoseCC のプレプリントを arXiv で公開',
+      'Open Source Summit Japan で Helios を実演',
       'SC26 で Kamo と Helios のポスター発表',
       '情報処理学会論文誌に採録決定',
       'Kamo: TPC-Cで18.7倍',
@@ -146,6 +148,7 @@ export const ja = {
       news: 'NEWS',
       profile: 'PROFILE',
       article: 'ARTICLE',
+      video: 'VIDEO',
       award: 'AWARD',
     } as Record<string, string>,
   },
@@ -172,7 +175,9 @@ export const ja = {
       { label: 'GitHub', url: 'https://github.com/mitou-Kamo/LineairDB-storage-engine' },
       { label: '解説記事(さくらのナレッジ)', url: 'https://knowledge.sakura.ad.jp/50280/' },
       { label: 'LineairDB', url: 'https://github.com/LineairDB/LineairDB' },
-      { label: 'IPA 成果報告', url: 'https://www.ipa.go.jp/jinzai/mitou/it/2025/seika.html' },
+      { label: 'IPA 成果発表動画', url: 'https://www.youtube.com/watch?v=34dBx51HHlg' },
+      { label: 'IPA 成果概要 (PDF)', url: 'https://www.ipa.go.jp/jinzai/mitou/it/2025/rcu1hd000000czdf-att/seikagaiyou-tn-2.pdf' },
+      { label: 'IPA 成果報告書 (PDF)', url: 'https://www.ipa.go.jp/jinzai/mitou/it/2025/rcu1hd000000czdf-att/seikashosai-tn-2.pdf' },
     ],
   },
 

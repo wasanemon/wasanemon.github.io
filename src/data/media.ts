@@ -3,7 +3,7 @@
  * 新しい掲載を追加するときは mediaItems の先頭に足す(先頭 = 最新)。
  * 載せるのは実際に名前が掲載されている公開ページだけ。
  */
-export type MediaKind = 'news' | 'profile' | 'article' | 'award';
+export type MediaKind = 'news' | 'profile' | 'article' | 'award' | 'video';
 
 export interface MediaItem {
   id: string;
@@ -51,6 +51,15 @@ export const mediaItems: MediaItem[] = [
     titleEn: 'FY2025 MITOU Super Creator profile',
     kind: 'profile',
     url: 'https://www.ipa.go.jp/jinzai/mitou/koubo/career/2025/2025-supercreator-22.html',
+  },
+  {
+    id: 'ipa-kamo-video',
+    outlet: 'IPA Channel',
+    title: '【2025年度未踏／No.3】高性能で耐故障なMySQLの開発',
+    when: '2026.04',
+    titleEn: 'MITOU FY2025 No. 3: Developing a high-performance, fault-tolerant MySQL (in Japanese, title translated)',
+    kind: 'video',
+    url: 'https://www.youtube.com/watch?v=34dBx51HHlg',
   },
   {
     id: 'sakura-knowledge',

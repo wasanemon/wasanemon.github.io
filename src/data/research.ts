@@ -29,6 +29,26 @@ export interface Publication {
 
 export const publications: Publication[] = [
   {
+    id: 'logposecc',
+    title: 'LogPoseCC: Cost-Efficient Concurrency Control Synthesis via Early Candidate Selection',
+    year: '2026',
+    venue: 'arXiv:2612.20378',
+    kind: 'PREPRINT',
+    notes: ['第一著者', '2026年12月'],
+    notesEn: ['First author', 'December 2026'],
+    links: [{ label: 'arXiv', url: 'https://arxiv.org/abs/2612.20378' }],
+  },
+  {
+    id: 'ossjapan26-helios',
+    title: 'Helios',
+    year: '2026',
+    venue: 'Open Source Summit Japan 2026',
+    kind: 'DEMO',
+    notes: ['ブース展示・実演', '2026年12月、東京'],
+    notesEn: ['Exhibit booth demonstration', 'December 2026, Tokyo'],
+    links: [{ label: 'Open Source Summit Japan', url: 'https://events.linuxfoundation.org/open-source-summit-japan/' }],
+  },
+  {
     id: 'sc26-kamo',
     title: 'Kamo: Bringing Many-Core Scalability to MySQL',
     year: '2026',

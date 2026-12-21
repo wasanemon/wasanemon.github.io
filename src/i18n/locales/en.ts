@@ -102,6 +102,8 @@ export const en: Dictionary = {
     newsMore: 'More news',
     ticker: [
       'MITOU Super Creator, FY2025',
+      'LogPoseCC preprint on arXiv',
+      'Helios demo at Open Source Summit Japan',
       'Kamo and Helios posters presented at SC26',
       'Paper accepted to IPSJ Transactions (ACS)',
       'Kamo: 18.7× on TPC-C',
@@ -142,6 +144,7 @@ export const en: Dictionary = {
       news: 'NEWS',
       profile: 'PROFILE',
       article: 'ARTICLE',
+      video: 'VIDEO',
       award: 'AWARD',
     },
   },
@@ -168,7 +171,9 @@ export const en: Dictionary = {
       { label: 'GitHub', url: 'https://github.com/mitou-Kamo/LineairDB-storage-engine' },
       { label: 'Article (Sakura Knowledge, in Japanese)', url: 'https://knowledge.sakura.ad.jp/50280/' },
       { label: 'LineairDB', url: 'https://github.com/LineairDB/LineairDB' },
-      { label: 'IPA project report (in Japanese)', url: 'https://www.ipa.go.jp/jinzai/mitou/it/2025/seika.html' },
+      { label: 'IPA presentation (Japanese)', url: 'https://www.youtube.com/watch?v=34dBx51HHlg' },
+      { label: 'IPA project summary (PDF, Japanese)', url: 'https://www.ipa.go.jp/jinzai/mitou/it/2025/rcu1hd000000czdf-att/seikagaiyou-tn-2.pdf' },
+      { label: 'IPA project report (PDF, Japanese)', url: 'https://www.ipa.go.jp/jinzai/mitou/it/2025/rcu1hd000000czdf-att/seikashosai-tn-2.pdf' },
     ],
   },
 
