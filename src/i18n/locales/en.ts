@@ -102,7 +102,7 @@ export const en: Dictionary = {
     newsMore: 'More news',
     ticker: [
       'MITOU Super Creator, FY2025',
-      'Two posters accepted to SC26',
+      'Kamo and Helios posters presented at SC26',
       'Paper accepted to IPSJ Transactions (ACS)',
       'Kamo: 18.7× on TPC-C',
     ],

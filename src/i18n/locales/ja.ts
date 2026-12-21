@@ -104,7 +104,7 @@ export const ja = {
     newsMore: 'NEWSをもっと見る',
     ticker: [
       '2025年度 未踏ITスーパークリエータ認定',
-      'SC26 にポスター2件が採択',
+      'SC26 で Kamo と Helios のポスター発表',
       '情報処理学会論文誌に採録決定',
       'Kamo: TPC-Cで18.7倍',
     ],
